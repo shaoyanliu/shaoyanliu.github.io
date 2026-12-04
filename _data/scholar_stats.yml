@@ -2,9 +2,9 @@
 # updated is the last successful check date in America/New_York.
 profile_id: Yw_kFE4AAAAJ
 papers: 7
-citations: 188
+citations: 189
 h_index: 6
-updated: '2026-12-03'
+updated: '2026-12-04'
 articles:
   Yw_kFE4AAAAJ:2osOgNQ5qMEC:
     title: Effects of charging rates on heat and gas generation in lithium-ion battery
@@ -34,7 +34,7 @@ articles:
   Yw_kFE4AAAAJ:u-x6o8ySG0sC:
     title: Chemical reaction neural networks to map lithium-ion battery thermal runaway
       gas generation
-    citations: 13
+    citations: 14
     cited_by_url: https://scholar.google.com/scholar?hl=en&cites=6905706003024370791
   Yw_kFE4AAAAJ:u5HHmVD_uO8C:
     title: A comparative study on the turbulent explosion characteristics of syngas
