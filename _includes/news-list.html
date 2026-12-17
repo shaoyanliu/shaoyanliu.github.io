@@ -2,7 +2,9 @@
 <ul class="news-list" role="list">
   {% for item in site.data.news limit:news_limit %}
   <li class="news-item">
-    <div class="news-content"><strong class="news-date">[{{ item.date | escape }}]</strong> <span class="news-icon" aria-hidden="true">{{ site.data.news_icons[item.category] | default: '📌' | escape }}</span> {{ item.content }}</div>
+    <strong class="news-date">[{{ item.date | escape }}]</strong>
+    <span class="news-icon" aria-hidden="true">{{ site.data.news_icons[item.category] | default: '📌' | escape }}</span>
+    <div class="news-content">{{ item.content }}</div>
   </li>
   {% endfor %}
 </ul>
