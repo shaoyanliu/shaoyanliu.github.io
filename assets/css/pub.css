@@ -76,9 +76,6 @@ blockquote { background: var(--global-bg-color); border-left: 2px solid var(--gl
 .publication-search-clear:hover { background: var(--site-surface); }
 
 .publication-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
     margin-bottom: 8px;
     padding: 12px;
     border: 1px solid var(--global-theme-color);
@@ -87,6 +84,28 @@ blockquote { background: var(--global-bg-color); border-left: 2px solid var(--gl
 }
 
 html[data-theme="dark"] .publication-filters { background: #192331; }
+
+.publication-topics,
+.publication-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.publication-options {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--site-border);
+}
+
+.publication-options i { margin-right: 3px; font-size: 0.85em; }
+.publication-options [data-most-cited] { margin-left: auto; }
+
+@media screen and (max-width: 540px) {
+    .publication-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .publication-options [data-most-cited] { margin-left: 0; }
+    .publication-filters .publication-options button { padding: 7px 3px; }
+}
 
 .publication-filters button {
     padding: 4px 11px;
@@ -111,10 +130,26 @@ html[data-theme="dark"] .publication-filters { background: #192331; }
 
 html[data-theme="dark"] .publication-filters button[aria-pressed="true"] { color: #13294b; }
 
-.publications .publication-filter-status {
-    margin: 0 0 22px;
-    color: var(--global-text-color-light);
-    font-size: 12px;
+.publication-filter-summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: inherit;
+    font-size: 0.875rem;
+}
+
+.publication-filter-summary button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--global-theme-color);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 .publication-year-group:not([hidden]) ~ .publication-year-group:not([hidden]) { margin-top: 2rem; }
@@ -276,6 +311,7 @@ html[data-theme="dark"] .bibtex-dialog-actions button { color: #13294b; }
 .bibtex-dialog-actions a { color: var(--global-theme-color); font-size: 14px; }
 
 .publication-filters button:focus-visible,
+.publication-filter-summary button:focus-visible,
 .publication-search :focus-visible,
 .publications .publication-action:focus-visible,
 .publications .links a.btn:focus-visible,
@@ -292,7 +328,7 @@ html[data-theme="dark"] .bibtex-dialog-actions button { color: #13294b; }
 @media print {
     .publications .publication-search,
     .publications .publication-filters,
-    .publications .publication-filter-status,
+    .publications .publication-filter-summary,
     .publications .publication-action,
     .publication-bibtex-dialog { display: none !important; }
 

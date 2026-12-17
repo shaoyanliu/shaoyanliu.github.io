@@ -11,7 +11,7 @@ Looking for a reusable version? Use the separately maintained [Academic Homepage
 ## Features
 
 - **Penn State blue, light and dark themes:** a persistent theme switch and responsive navigation.
-- **Browsable publications:** year dividers, paper numbers, keyword search, topic filters, and lowercase colored topic badges.
+- **Browsable publications:** search by keyword, combine topic and paper filters, and sort by citation count while keeping the original paper numbers.
 - **Research at a glance:** expandable abstracts, DOI and PDF links, BibTeX preview with copy/download, and per-paper Google Scholar citations.
 - **About page:** a single content area with a name heading, profile photo, biography, and contact/profile icons in the navigation.
 - **Scholar statistics:** a compact inline summary with paper count, total citations, h-index, and the last successful check date.
@@ -39,7 +39,9 @@ Looking for a reusable version? Use the separately maintained [Academic Homepage
 
 For a new publication, add its metadata, a plain-text `abstract`, and a list of `topics` using IDs from the topic file. A paper can have several topics. BibTeX is read from its existing `bib/*.txt` file and downloaded as `.bib`, so only one citation file needs maintenance.
 
-Set `scholar_id` to the full `citation_for_view` ID from the paper's Google Scholar detail link. Citation counts are matched by this verified ID, not by title. A missing match hides the citation label; a verified zero displays **Cited by 0**. Search and topic filters preserve each paper's original number.
+Set `scholar_id` to the full `citation_for_view` ID from the paper's Google Scholar detail link. Citation counts are matched by this verified ID, not by title. A missing match hides the citation label; a verified zero displays **Cited by 0**.
+
+**First Author** matches the first comma-separated name in `authors` against the site title after stripping HTML. **Selected** uses the same `selected: true` flag as the homepage. **Open Source** includes papers with a `code` or `data` link. **Most Cited** sorts the filtered papers by citation count across all years, with missing counts last.
 
 ## Google Search visibility
 

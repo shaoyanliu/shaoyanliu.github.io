@@ -31,7 +31,7 @@ main:
     conference: Journal of Energy Storage, 125, 116855, 2025.
     year: 2025
     selected: true
-    topics: [thermal-runaway, electrical-abuse]
+    topics: [thermal-runaway, electrical-abuse, gas-generation]
     abstract: >-
       With the increased demand of lithium-ion batteries in aviation and high-altitude applications, understanding
       battery safety at low-pressure conditions becomes paramount. This study aims to comprehensively investigate

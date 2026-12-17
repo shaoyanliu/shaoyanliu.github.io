@@ -12,13 +12,25 @@
   <input type="search" data-publication-search aria-label="Search publications by title, author, journal, or keyword" placeholder="Search publications by title, author, journal, or keyword" autocomplete="off" spellcheck="false" aria-describedby="publication-filter-status">
   <button type="button" class="publication-search-clear" data-search-clear aria-label="Clear search" title="Clear search" hidden>&times;</button>
 </div>
-<div class="publication-filters" data-publication-filters role="group" aria-label="Filter publications by topic" hidden>
-  <button type="button" data-topic-filter="all" aria-pressed="true">All</button>
-  {% for topic in site.data.publication_topics %}
-  <button type="button" data-topic-filter="{{ topic.id | escape }}" title="{{ topic.name | default: topic.label | escape }}" aria-pressed="false">{{ topic.label | escape }}</button>
-  {% endfor %}
+<div class="publication-filters" data-publication-filters hidden>
+  <div class="publication-topics" role="group" aria-label="Filter publications by topic">
+    <button type="button" data-topic-filter="all" aria-pressed="true">All topics</button>
+    {% for topic in site.data.publication_topics %}
+    <button type="button" data-topic-filter="{{ topic.id | escape }}" title="{{ topic.name | default: topic.label | escape }}" aria-pressed="false">{{ topic.label | escape }}</button>
+    {% endfor %}
+  </div>
+  <div class="publication-options" role="group" aria-label="Additional filters and sorting">
+    <button type="button" data-paper-filter="first-author" aria-pressed="false"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> First Author</button>
+    <button type="button" data-paper-filter="selected" aria-pressed="false"><i class="fa-regular fa-star" aria-hidden="true"></i> Selected</button>
+    <button type="button" data-paper-filter="open-source" title="Papers with code or data" aria-pressed="false"><i class="fa-solid fa-code" aria-hidden="true"></i> Open Source</button>
+    <button type="button" data-most-cited title="Toggle between highest citation count and newest first" aria-pressed="false"><i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i> Most Cited</button>
+  </div>
 </div>
-<p class="publication-filter-status" id="publication-filter-status" data-filter-status role="status" aria-live="polite" hidden></p>
+<div class="publication-filter-summary" hidden>
+  <span id="publication-filter-status" data-filter-status role="status" aria-live="polite"></span>
+  <button type="button" data-reset-filters hidden>Reset all</button>
+</div>
+<ol class="bibliography" data-ranked-papers aria-label="Publications by citation count" hidden></ol>
 {% endunless %}
 {% assign publication_years = site.data.publications.main | group_by: "year" | sort: "name" | reverse %}
 {% assign publication_number = site.data.publications.main.size %}
@@ -38,7 +50,15 @@
 {% endif %}
 
 {% capture search_text %}{{ link.title | strip_html }} {{ link.authors | strip_html }} {{ link.conference | strip_html }} {{ link.conference_short }} {{ link.year }} {{ link.abstract }} {% for topic in site.data.publication_topics %}{% if link.topics contains topic.id %} {{ topic.id }} {{ topic.label }} {{ topic.name }}{% endif %}{% endfor %}{% endcapture %}
-<li{% unless include.selected_only %} value="{{ publication_number }}"{% endunless %} data-publication data-topics="{{ link.topics | join: ' ' | escape }}" data-search-text="{{ search_text | strip_newlines | escape }}">
+{% assign scholar_article = site.data.scholar_stats.articles[link.scholar_id] %}
+<li data-publication data-topics="{{ link.topics | join: ' ' | escape }}" data-search-text="{{ search_text | strip_newlines | escape }}"
+    {% unless include.selected_only %}
+    {% assign first_author = link.authors | strip_html | split: ',' | first | strip %}
+    value="{{ publication_number }}" data-citations="{{ scholar_article.citations | default: -1 }}"
+    {% if first_author == site.title %}data-first-author{% endif %}
+    {% if link.selected %}data-selected{% endif %}
+    {% if link.code or link.data %}data-open-source{% endif %}
+    {% endunless %}>
 <div class="pub-row">
   <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
     <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" style="width=100;height=40%">
@@ -78,11 +98,8 @@
       {% assign bibtex_path = '/bib/' | append: bibtex_filename %}
       <a href="{{ bibtex_path | relative_url }}" class="btn btn-sm z-depth-0" data-bibtex-link data-paper-title="{{ link.title | strip_html | escape }}">BibTeX</a>
       {% endif %}
-      {% if link.scholar_id and site.data.scholar_stats.articles %}
-      {% assign scholar_article = site.data.scholar_stats.articles[link.scholar_id] %}
       {% if scholar_article and scholar_article.citations != nil %}
       <a class="publication-citations" href="{% if scholar_article.cited_by_url %}{{ scholar_article.cited_by_url | escape }}{% else %}https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user={{ site.data.scholar_stats.profile_id | url_encode }}&amp;citation_for_view={{ link.scholar_id | url_encode }}{% endif %}" target="_blank" rel="noopener noreferrer" title="Google Scholar citations · checked {{ site.data.scholar_stats.updated | date: '%B %-d, %Y' }}" aria-label="{{ scholar_article.citations }} Google Scholar citations for {{ link.title | strip_html | escape }}">Cited by <span>{{ scholar_article.citations }}</span></a>
-      {% endif %}
       {% endif %}
       {% if link.notes %} 
       <strong> <i style="color:#e74d3c; font-weight:600">{{ link.notes }}</i></strong>

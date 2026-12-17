@@ -7,6 +7,11 @@
     const years = Array.from(root.querySelectorAll("[data-publication-year]"));
     const filters = Array.from(root.querySelectorAll("[data-topic-filter]"));
     const controls = root.querySelector("[data-publication-filters]");
+    const options = Array.from(root.querySelectorAll("[data-paper-filter]"));
+    const sortButton = root.querySelector("[data-most-cited]");
+    const rankedList = root.querySelector("[data-ranked-papers]");
+    const yearLists = new Map(papers.map(paper => [paper, paper.parentElement]));
+    const reset = root.querySelector("[data-reset-filters]");
     const filterStatus = root.querySelector("[data-filter-status]");
     const search = root.querySelector("[data-publication-search]");
     const searchControls = root.querySelector("[data-publication-search-controls]");
@@ -22,7 +27,21 @@
       return [paper, normalizeSearch(paper.dataset.searchText || paper.textContent || "")];
     }));
 
+    function sortByCitations(enabled) {
+      // Move the original nodes to keep their numbers, expanded abstracts, and event handlers.
+      sortButton.setAttribute("aria-pressed", String(enabled));
+      rankedList.hidden = !enabled;
+      if (enabled) {
+        const ranked = papers.slice().sort((a, b) => b.dataset.citations - a.dataset.citations);
+        rankedList.append(...ranked);
+      } else {
+        papers.forEach(paper => yearLists.get(paper).appendChild(paper));
+      }
+    }
+
     function applyFilters() {
+      const active = options.filter(button => button.getAttribute("aria-pressed") === "true");
+      const sorted = rankedList && !rankedList.hidden;
       const terms = normalizeSearch(search ? search.value : "").split(/\s+/).filter(Boolean);
       let visible = 0;
       papers.forEach(function (paper) {
@@ -35,21 +54,22 @@
             ? (" " + text + " ").includes(" " + term + " ")
             : text.includes(term);
         });
-        paper.hidden = !matchesTopic || !matchesSearch;
+        const matchesOptions = active.every(button => paper.hasAttribute("data-" + button.dataset.paperFilter));
+        paper.hidden = !matchesTopic || !matchesSearch || !matchesOptions;
         if (!paper.hidden) visible += 1;
       });
       years.forEach(function (year) {
-        year.hidden = !Array.from(year.querySelectorAll("[data-publication]"))
-          .some(function (paper) { return !paper.hidden; });
+        year.hidden = !year.querySelector("[data-publication]:not([hidden])");
       });
       filters.forEach(function (button) {
         button.setAttribute("aria-pressed", String(button.dataset.topicFilter === selectedTopic));
       });
       if (filterStatus) {
         filterStatus.textContent = "Showing " + visible + " of " + papers.length + " papers"
-          + (visible === 0 ? ". No publications found. Try another search or topic." : "");
+          + (visible === 0 ? ". Try a different search or filter." : sorted ? " · Most cited first" : "");
       }
       if (clearSearch) clearSearch.hidden = !search || search.value.length === 0;
+      if (reset) reset.hidden = !sorted && selectedTopic === "all" && !active.length && !search.value;
     }
 
     if (controls && filters.length) {
@@ -58,6 +78,24 @@
           selectedTopic = button.dataset.topicFilter;
           applyFilters();
         });
+      });
+      options.forEach(function (button) {
+        button.addEventListener("click", function () {
+          button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+          applyFilters();
+        });
+      });
+      sortButton.addEventListener("click", function () {
+        sortByCitations(rankedList.hidden);
+        applyFilters();
+      });
+      reset.addEventListener("click", function () {
+        selectedTopic = "all";
+        options.forEach(button => button.setAttribute("aria-pressed", "false"));
+        search.value = "";
+        if (!rankedList.hidden) sortByCitations(false);
+        applyFilters();
+        filters[0].focus({ preventScroll: true });
       });
       controls.hidden = false;
     }
@@ -77,7 +115,7 @@
 
     if ((controls && filters.length) || search) {
       applyFilters();
-      if (filterStatus) filterStatus.hidden = false;
+      if (filterStatus) filterStatus.parentElement.hidden = false;
     }
 
     root.querySelectorAll("[data-abstract-toggle]").forEach(function (button) {
