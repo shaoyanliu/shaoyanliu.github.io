@@ -22,8 +22,8 @@
 
 .about-heading { margin-bottom: 28px; }
 .about-heading h1 { font-size: 40px; font-weight: 600; margin: 0 0 14px; }
-.about-tagline { margin: 0; font-size: 16px; font-weight: 400; font-style: italic; line-height: 1.5; }
-.about-intro { display: flow-root; font-size: 16px; line-height: 1.5; }
+.about-tagline { margin: 0; font-weight: 400; font-style: italic; }
+.about-intro { display: flow-root; }
 .about-portrait {
   float: right;
   width: 29%;

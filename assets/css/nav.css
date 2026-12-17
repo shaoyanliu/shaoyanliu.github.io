@@ -57,7 +57,7 @@
     text-align: center;
     padding: 10px 9px;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 1.0625rem;
   }
 
   /* Change the color of links on hover */
@@ -180,7 +180,6 @@
         float: none;
         padding: 14px 16px;
         text-decoration: none;
-        font-size: 16px;
         display: block;
       }
 
@@ -201,7 +200,6 @@
         float: none;
         padding: 14px 16px;
         text-decoration: none;
-        font-size: 16px;
         display: block;
         margin-right:0;
       }
