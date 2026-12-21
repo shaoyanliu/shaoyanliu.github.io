@@ -2,9 +2,9 @@
 # updated is the last successful check date in America/New_York.
 profile_id: Yw_kFE4AAAAJ
 papers: 7
-citations: 193
+citations: 195
 h_index: 6
-updated: '2026-12-20'
+updated: '2026-12-21'
 articles:
   Yw_kFE4AAAAJ:2osOgNQ5qMEC:
     title: Effects of charging rates on heat and gas generation in lithium-ion battery
@@ -19,7 +19,7 @@ articles:
   Yw_kFE4AAAAJ:UeHWp8X0CEIC:
     title: 'Influence of different aging pathways on the thermal runaway characteristics
       of lithium-ion batteries: A review with gas evolution as the bridging perspective'
-    citations: 1
+    citations: 2
     cited_by_url: https://scholar.google.com/scholar?hl=en&cites=16090134453567690618
   Yw_kFE4AAAAJ:d1gkVwhDpl0C:
     title: Investigation on thermal runaway behaviors and gas generation dynamics
@@ -34,7 +34,7 @@ articles:
   Yw_kFE4AAAAJ:u-x6o8ySG0sC:
     title: Chemical reaction neural networks to map lithium-ion battery thermal runaway
       gas generation
-    citations: 15
+    citations: 16
     cited_by_url: https://scholar.google.com/scholar?hl=en&cites=6905706003024370791
   Yw_kFE4AAAAJ:u5HHmVD_uO8C:
     title: A comparative study on the turbulent explosion characteristics of syngas
