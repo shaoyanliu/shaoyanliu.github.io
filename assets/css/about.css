@@ -88,3 +88,7 @@ html[data-theme="dark"] .about-portrait figcaption { color: var(--global-text-co
 @media screen and (max-width: 360px) {
   .topnav .profile-nav a { width: 32px; }
 }
+
+@media screen and (max-width: 350px) {
+  .topnav .profile-nav a { width: 28px; font-size: 20px; }
+}

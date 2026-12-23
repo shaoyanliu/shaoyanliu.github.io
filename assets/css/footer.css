@@ -108,8 +108,8 @@ html[data-theme="dark"] .home-connect .website-play-link:hover { color: #e79797;
   .visitor-stats { font-size: 13px; }
   .home-connect .visitor-stats-link { gap: 4px 5px; }
   .home-connect .website-play-link { border-inline-start: 0; padding-inline-start: 0; }
-  .profile-footer { gap: 10px; margin-top: 22px; }
-  .profile-footer a { width: 44px; height: 52px; font-size: 42px; }
+  .profile-footer { gap: 4px; margin-top: 22px; }
+  .profile-footer a { width: 40px; height: 52px; font-size: 36px; }
 }
 
 @media print {
