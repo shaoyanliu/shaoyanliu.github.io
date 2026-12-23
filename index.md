@@ -31,7 +31,9 @@ In my spare time, I enjoy doing sports (mostly running, cycling and working out 
 </div>
 
 <div class="about-mentoring" style="border: 1px solid var(--site-border); padding: 11px; background-color: var(--site-surface); color: var(--site-card-text); border-radius: 5px;">
-  <strong><span style="color:var(--site-callout-accent);">Pin1:</span> I dedicate one hour per week to mentor and offer suggestions to underrepresented students or anyone in need. You are welcome to fill in <a href="https://forms.gle/VpNYkEUKp5PXqFSv8">this form</a> if you are interested.</strong>
+  <strong><span style="color:var(--site-callout-accent);">Pin1:</span> I will give a talk on thermal runaway modeling for safer electrolyte design at <a href="https://event.asme.org/ES">ASME ES 2027</a> in Orlando, FL, in August 2027. Feel free to reach out if you will be there!</strong>
+  <br>
+  <strong><span style="color:var(--site-callout-accent);">Pin2:</span> I dedicate one hour per week to mentor and offer suggestions to underrepresented students or anyone in need. You are welcome to fill in <a href="https://forms.gle/VpNYkEUKp5PXqFSv8">this form</a> if you are interested.</strong>
 </div>
 
 
