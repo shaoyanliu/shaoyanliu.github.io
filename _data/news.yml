@@ -1,5 +1,9 @@
 # Keep newest entries first; the homepage shows the first six.
 # Category icons are shared through news_icons.yml.
+- date: "Dec. 2026"
+  category: conference
+  content: >-
+    I will present our work on thermal runaway modeling for safer electrolyte design at <a href="https://event.asme.org/ES">ASME ES 2027</a> in Orlando, FL.
 - date: "Nov. 2026"
   category: service
   content: >-
