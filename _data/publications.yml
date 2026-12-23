@@ -84,6 +84,7 @@ main:
     conference_short: JPS
     conference: Journal of Power Sources, 600, 234237, 2024.
     year: 2024
+    selected: true
     topics: [thermal-runaway, electrical-abuse, gas-generation]
     abstract: >-
       Lithium-ion batteries are susceptible to thermal runaway incidents at high-temperature abuse and overcharging
