@@ -1,5 +1,11 @@
 # Conference posters and presentations from cv/cv_shaoyan.pdf.
 # Dates are recorded to the month, as listed in the CV.
+- date: "2027-08"
+  meeting: "ASME 2027 International Conference on Energy Sustainability (ES 2027)"
+  location: "Orlando, FL, USA"
+  type: "Oral Presentation"
+  title: "Calorimetry-Informed Thermal Runaway Modeling of Oxygen Competition for Safer Electrolyte Design"
+
 - date: "2024-12"
   meeting: "2024 China National Symposium on Energy Utilization"
   location: "Xiamen, China"
